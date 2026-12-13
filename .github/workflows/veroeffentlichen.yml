@@ -1,0 +1,68 @@
+# Veröffentlicht die Lernwelt auf GitHub Pages.
+#   Branch main  -> echte Lernwelt:  https://<konto>.github.io/<repository>/
+#   Branch test  -> Testversion:     https://<konto>.github.io/<repository>/test/
+# Beide werden bei jedem Push auf main oder test zusammen neu gebaut, damit keine die andere überschreibt.
+name: Lernwelt veröffentlichen
+
+on:
+  push:
+    branches: [main, test]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echte Lernwelt (main) holen
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live
+
+      - name: Testversion (test) holen, falls es den Branch gibt
+        id: test
+        run: |
+          if git ls-remote --exit-code --heads "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test >/dev/null; then
+            echo "da=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.test.outputs.da == 'true'
+        with:
+          ref: test
+          path: test
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Bauen
+        run: |
+          GITHUB_SHA=$(git -C live rev-parse HEAD) node live/tools/build.mjs --out ../_site --channel live
+          if [ -d test ]; then
+            GITHUB_SHA=$(git -C test rev-parse HEAD) node test/tools/build.mjs --out ../_site/test --channel test
+          fi
+          cat _site/version.json
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

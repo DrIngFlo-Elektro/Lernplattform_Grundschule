@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#2346d1"/>
+  <g stroke="#14204a" stroke-width="14" stroke-linejoin="round">
+    <rect x="96" y="136" width="320" height="240" rx="34" fill="#fff8e7"/>
+    <path d="M256 136 V376" stroke-dasharray="18 16" fill="none"/>
+  </g>
+  <text x="176" y="288" text-anchor="middle" font-family="Fredoka, Trebuchet MS, sans-serif" font-weight="700" font-size="110" fill="#ff8a2a">7</text>
+  <text x="336" y="288" text-anchor="middle" font-family="Andika, Trebuchet MS, sans-serif" font-weight="700" font-size="110" fill="#2fb5a8">A</text>
+  <circle cx="396" cy="140" r="50" fill="#ffc83d" stroke="#14204a" stroke-width="12"/>
+  <path d="M374 140 L390 156 L420 124" fill="none" stroke="#14204a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
