@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lernwelt_blau">#101c55</color>
+    <style name="Lernwelt" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/lernwelt_blau</item>
+        <item name="android:statusBarColor">@color/lernwelt_blau</item>
+        <item name="android:navigationBarColor">@color/lernwelt_blau</item>
+    </style>
+</resources>

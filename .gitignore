@@ -2,3 +2,8 @@ dist/
 _site/
 node_modules/
 .DS_Store
+dist-android/
+*.p12
+*.jks
+*.apk
+passwort.txt

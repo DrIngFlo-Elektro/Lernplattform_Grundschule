@@ -81,6 +81,24 @@ Im Elternbereich unter *Sicherung und Datenschutz → App und Updates* steht die
 - Im Elternbereich ab und zu **Sicherung herunterladen** oder **Sicherung teilen** (z. B. per Mail an dich oder in die Cloud).
 - Neues Tablet: Lernwelt installieren, im Elternbereich **Sicherung einspielen**.
 
+## Android-App (APK)
+
+Für Tablets, auf denen Chrome das Installieren nicht anbietet, etwa in einem Kinderkonto mit Family Link. Die App zeigt die Lernwelt in einem eigenen Fenster (WebView), unabhängig von Chrome.
+
+- Sie lädt dieselbe Webadresse wie der Browser und bekommt **Updates der Lernwelt genauso von selbst**. Eine neue APK braucht es nur, wenn sich etwas im Ordner `android/` ändert.
+- Ohne Internet beim allerersten Start springt eine mitgelieferte Kopie ein.
+- Die Lernstände der App sind von denen in Chrome getrennt. Umzug: in Chrome eine Sicherung herunterladen, in der App einspielen.
+
+**Bauen** (Ubuntu, Debian oder WSL, Pakete siehe Kopf des Skripts):
+
+```
+LERNWELT_SCHLUESSEL=/pfad/zum/signatur-ordner android/bauen.sh
+```
+
+Das Ergebnis liegt in `dist-android/lernwelt.apk`. Vorher in `android/version.properties` den `versionCode` um 1 erhöhen.
+
+**Signaturschlüssel**: `lernwelt.p12` und `passwort.txt` gehören nie ins Repository. Ohne genau diesen Schlüssel lässt sich eine neue APK nicht über die installierte App legen. Dann bliebe nur Deinstallieren, und die Lernstände wären ohne Sicherung weg.
+
 ## Regeln für Änderungen am Code
 
 - **Gespeicherte Daten nur abwärtskompatibel ändern.** Lernstände (`lernwelt.*` im localStorage, siehe `js/core.js`) und Spielstände der Spiele müssen nach einem Update weiter lesbar sein. Wenn sich ein Format ändert: Versionsnummer im Datensatz hochzählen und beim Laden die alte Form umwandeln, nie einfach verwerfen.
