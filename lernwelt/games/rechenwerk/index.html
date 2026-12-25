@@ -180,7 +180,7 @@ h1,h2,h3,p{margin:0}
       <ul>
         <li>Jede richtige Aufgabe hilft auf der Baustelle.</li>
         <li>Mit jedem Level kommt eine neue Maschine dazu oder eine wird besser.</li>
-        <li>Bei Level 100 startet eure Sternenrakete!</li>
+        <li>Nach Level 100 startet deine Sternenrakete!</li>
       </ul>
       <button class="btn" id="btnStart" type="button">Los geht's</button>
     </div>
@@ -336,7 +336,7 @@ function tipFor(t) {
     const x = Math.max(a, b), y = Math.min(a, b), carry = (a % 10) + (b % 10) >= 10;
     if (t.sol <= 20 && carry && y < 10) { const f = 10 - x % 10; if (f > 0 && f < y) return `Tipp: ${x} + ${f} = ${x + f}, dann noch + ${y - f}.`; }
     if (y >= 10 && y % 10) return `Tipp: Erst die Zehner: ${x} + ${y - y % 10} = ${x + y - y % 10}, dann + ${y % 10}.`;
-    if (y < 10 && carry) { const f = 10 - x % 10; return `Tipp: ${x} + ${f} = ${x + f}, dann noch + ${y - f}.`; }
+    if (y < 10 && carry && y > 10 - x % 10) { const f = 10 - x % 10; return `Tipp: ${x} + ${f} = ${x + f}, dann noch + ${y - f}.`; }
     return 'Tipp: Zähle von der größeren Zahl aus weiter.';
   }
   const carry = (a % 10) < (b % 10);
@@ -364,7 +364,7 @@ const B = {};
   ['ofen', 'Schmelzofen', 'eisen', 290, 150, 120, 90, 56, 'Aus Holz und Erz macht der Ofen Eisen.'],
   ['steinbruch', 'Steinbruch', 'stein', 40, 540, 150, 99, 0, 'Im Steinbruch werden Steine gebrochen.'],
   ['schmiede', 'Schmiede', 'zahnrad', 500, 60, 110, 80, 46, 'Die Schmiede macht aus Eisen Zahnräder.'],
-  ['ziegelei', 'Ziegelei', 'ziegel', 290, 545, 120, 90, 44, 'Aus Steinen werden Ziegel. Kleine Drohnen fliegen sie zu jeder neuen Baustelle.'],
+  ['ziegelei', 'Ziegelei', 'ziegel', 290, 545, 120, 90, 44, 'Aus Steinen werden Ziegel. Ein Lieferwagen bringt sie zur nächsten Baustelle.'],
   ['kupfermine', 'Kupfermine', 'kerz', 40, 390, 150, 90, 0, 'Hier wird glänzendes Kupfererz abgebaut.'],
   ['kupferofen', 'Kupferhütte', 'kupfer', 290, 390, 120, 90, 46, 'Die Kupferhütte schmilzt Kupfererz zu Kupfer.'],
   ['windpark', 'Windpark', null, 720, 10, 380, 160, 0, 'Windräder machen sauberen Strom. Jetzt leuchten die Fenster im ganzen Park.'],
@@ -372,13 +372,13 @@ const B = {};
   ['sandgrube', 'Sandgrube', 'sand', 40, 690, 150, 90, 0, 'Ein kleiner Bagger schaufelt Sand.'],
   ['glashuette', 'Glashütte', 'glas', 290, 690, 120, 90, 48, 'Aus Sand wird im heißen Ofen klares Glas.'],
   ['pumpe', 'Wasserwerk', 'wasser', 270, 860, 130, 80, 40, 'Das Wasserwerk pumpt sauberes Wasser aus dem See.'],
-  ['motorwerk', 'Motorenwerk', 'motor', 720, 200, 130, 90, 50, 'Aus Zahnrädern, Draht, Stahl und Aluminium werden Motoren.'],
+  ['motorwerk', 'Motorenwerk', 'motor', 720, 200, 130, 90, 50, 'Aus Zahnrädern und Draht werden Motoren. Später kommen auch Stahl und Aluminium dazu.'],
   ['solarwerk', 'Solarwerk', 'solar', 720, 540, 130, 90, 44, 'Aus Glas und Draht werden Solarmodule. Jetzt liefert auch die Sonne Strom.'],
   ['chipwerk', 'Chipfabrik', 'chip', 720, 390, 130, 90, 44, 'Aus Sand und Draht werden winzige Computerchips.'],
   ['stahlwerk', 'Stahlwerk', 'stahl', 500, 220, 130, 90, 60, 'Das Stahlwerk macht aus Eisen besonders festen Stahl.'],
   ['gewaechshaus', 'Gewächshaus', 'pflanze', 480, 860, 150, 90, 36, 'Im Gewächshaus wachsen Pflanzen. Aus ihnen kann man Kunststoff machen.'],
   ['kunststoff', 'Kunststoffwerk', 'kunststoff', 720, 860, 130, 90, 44, 'Aus Pflanzen und Wasser wird Bio-Kunststoff.'],
-  ['robotik', 'Roboterwerk', 'roboter', 950, 250, 130, 90, 50, 'Aus Motoren, Chips, Stahl und Aluminium werden Helfer-Roboter. Sie laufen jetzt durch den Park.'],
+  ['robotik', 'Roboterwerk', 'roboter', 950, 250, 130, 90, 50, 'Aus Motoren, Chips und Stahl werden Helfer-Roboter. Sie laufen jetzt durch den Park.'],
   ['bauxit', 'Bauxitgrube', 'bauxit', 1130, 40, 140, 90, 0, 'Aus der roten Erde gewinnt man Bauxit. Daraus wird Aluminium.'],
   ['alu', 'Aluminiumwerk', 'alu', 1330, 40, 130, 90, 50, 'Mit Strom wird aus Bauxit leichtes Aluminium.'],
   ['elektrolyse', 'Elektrolysewerk', 'wasserstoff', 950, 860, 130, 90, 44, 'Mit Sonnen- und Windstrom wird Wasser in Wasserstoff und Sauerstoff zerlegt. Beides braucht die Rakete zum Fliegen.'],
@@ -390,7 +390,7 @@ const B = {};
 ].forEach(([id, name, out, x, y, w, d, h, desc]) => { B[id] = { id, name, out, x, y, w, d, h, desc }; });
 
 const DECOR = {
-  teich: { name: 'Ententeich', box: [440, 515, 115, 75], desc: 'Ein Teich mit Enten. Hier machen die Roboter gern Pause.' },
+  teich: { name: 'Ententeich', box: [440, 515, 115, 75], desc: 'Ein Teich mit Enten. Nachts tanzen hier Glühwürmchen.' },
   kantine: { name: 'Kantine', box: [296, 258, 110, 60], desc: 'Mit Sonnenschirmen und Eis für alle im Park.' },
   allee: { name: 'Blütenallee', box: [1074, 175, 70, 640], desc: 'Blühende Bäume säumen jetzt die große Straße.' },
   turm: { name: 'Aussichtsturm', box: [1028, 160, 58, 52], desc: 'Von oben sieht man den ganzen Park.' },
@@ -410,7 +410,7 @@ const ROCKET = [
   ['Oberstufe', 'Die letzte Stufe ist montiert.'],
   ['Flossen', 'Flossen halten die Rakete beim Start gerade.'],
   ['Raketenspitze', 'Die Spitze mit Fenster sitzt oben drauf.'],
-  ['Solarsegel', 'Im Weltall liefern Solarsegel Strom.'],
+  ['Solarsegel', 'Sie sind noch eingeklappt. Im Weltall gehen sie auf und liefern Strom.'],
   ['Betankung', 'Wasserstoff und Sauerstoff fließen in die Tanks.'],
   ['Startfreigabe', 'Alles ist bereit. Schaffe Level 100, dann startet die Rakete!']
 ];
@@ -434,20 +434,44 @@ function parkAt(level) {
   }
   return { st, decor, rocket };
 }
+const maxStage = id => UNLOCKS.filter(u => u.id === id).length;
+/* Texte zu Ausbaustufe 2 und 3. Sie beschreiben, was drawB0 in dieser Stufe wirklich zeigt. */
+const UPGRADE_TXT = {
+  forst: ['Die Baumschule pflanzt jetzt noch mehr junge Bäume.', 'Noch mehr junge Bäume wachsen in der Baumschule.'],
+  mine: ['Ein Förderrad und ein zweiter Wagen helfen jetzt beim Abbau.'],
+  ofen: ['Der Ofen ist größer und schmilzt schneller.', 'Mit dem zweiten Schornstein läuft der Ofen mit voller Kraft.'],
+  steinbruch: ['Es werden mehr Steine gebrochen. Der Stapel wächst.', 'Der Steinstapel ist jetzt noch größer.'],
+  schmiede: ['Die Schmiede ist größer und macht schneller Zahnräder.', 'Die Schmiede läuft mit voller Kraft.'],
+  ziegelei: ['Die Ziegelei ist größer. Mehr Ziegel liegen bereit.', 'Der Ziegelstapel ist jetzt noch höher.'],
+  kupfermine: ['Ein Förderrad und ein zweiter Wagen helfen jetzt beim Abbau.', 'Neue Lampen machen die Kupfermine hell.'],
+  kupferofen: ['Die Kupferhütte ist größer und schmilzt schneller.', 'Mit dem zweiten Schornstein läuft die Kupferhütte mit voller Kraft.'],
+  windpark: ['Zwei neue Windräder drehen sich. Mehr Strom für alle!', 'Zwei neue Windräder drehen sich. Mehr Strom für alle!'],
+  draht: ['Die Drahtzieherei ist größer und arbeitet schneller.', 'Die Drahtzieherei läuft mit voller Kraft.'],
+  sandgrube: ['Ein neuer Sandhaufen! Der Bagger schaufelt schneller.', 'Noch ein Sandhaufen! Der Bagger schaufelt mit voller Kraft.'],
+  glashuette: ['Die Glashütte ist größer und macht schneller Glas.', 'Die Glashütte läuft mit voller Kraft.'],
+  pumpe: ['Der Wasserturm ist höher. Das Wasserwerk pumpt schneller.', 'Der Wasserturm ist noch höher. Das Wasserwerk pumpt mit voller Kraft.'],
+  motorwerk: ['Ein zweites Zahnrad dreht sich. Das Motorenwerk arbeitet schneller.', 'Das Motorenwerk läuft mit voller Kraft.'],
+  solarwerk: ['Das Solarfeld wird größer. Mehr Sonnenstrom!', 'Das Solarfeld wird größer. Mehr Sonnenstrom!'],
+  chipwerk: ['Eine neue Leitung blinkt auf dem Dach. Die Chipfabrik arbeitet schneller.', 'Noch eine Leitung blinkt auf dem Dach. Die Chipfabrik läuft mit voller Kraft.'],
+  stahlwerk: ['Ein zweiter Schornstein! Das Stahlwerk arbeitet schneller.', 'Ein dritter Schornstein! Das Stahlwerk läuft mit voller Kraft.'],
+  gewaechshaus: ['Ein neues Glashaus kommt dazu. Mehr Pflanzen wachsen.', 'Ein neues Glashaus kommt dazu. Mehr Pflanzen wachsen.'],
+  kunststoff: ['Ein dritter Tank kommt dazu. Das Kunststoffwerk arbeitet schneller.', 'Das Kunststoffwerk läuft mit voller Kraft.'],
+  robotik: ['Mehr Helfer-Roboter laufen durch den Park.', 'Mehr Helfer-Roboter laufen durch den Park.'],
+  bauxit: ['Ein neuer Haufen Bauxit! Der Bagger schaufelt schneller.', 'Noch ein Haufen Bauxit! Der Bagger schaufelt mit voller Kraft.'],
+  alu: ['Das Aluminiumwerk ist größer und arbeitet schneller.', 'Das Aluminiumwerk läuft mit voller Kraft.'],
+  elektrolyse: ['Ein dritter Tank kommt dazu. Das Elektrolysewerk arbeitet schneller.', 'Ein vierter Tank kommt dazu. Das Elektrolysewerk läuft mit voller Kraft.'],
+  computer: ['Das Computerwerk ist größer und arbeitet schneller.', 'Das Computerwerk läuft mit voller Kraft.'],
+  triebwerk: ['Noch ein fertiges Triebwerk steht vor der Halle. Es geht schneller voran.', 'Die Triebwerkshalle läuft mit voller Kraft.'],
+  huelle: ['Ein fertiges Raketenteil steht vor der Werft. Es geht schneller voran.', 'Die Raketenwerft läuft mit voller Kraft.'],
+  tanklager: ['Ein weiterer Kugeltank für noch mehr Wasserstoff und Sauerstoff.', 'Ein weiterer Kugeltank für noch mehr Wasserstoff und Sauerstoff.']
+};
 const unlockAt = lv => UNLOCKS.find(u => u.lv === lv && !(lv === 1));
 function unlockInfo(u, park) {
   if (u.k === 'N') return { kick: 'Neu im Park', title: B[u.id].name, text: B[u.id].desc };
   if (u.k === 'D') return { kick: 'Neu im Park', title: DECOR[u.id].name, text: DECOR[u.id].desc };
   if (u.k === 'R') return { kick: 'Sternenrakete', title: ROCKET[u.ri][0], text: ROCKET[u.ri][1] };
-  const s = park ? park.st[u.id] : 2, n = B[u.id].name;
-  if (u.id === 'windpark') return { kick: 'Ausbau Stufe ' + s, title: n, text: 'Zwei neue Windräder drehen sich. Mehr Strom für alle!' };
-  if (u.id === 'forst' && s === 2) return { kick: 'Ausbau Stufe 2', title: n, text: 'Die Baumschule pflanzt jetzt doppelt so viele junge Bäume.' };
-  if (u.id === 'robotik') return { kick: 'Ausbau Stufe ' + s, title: n, text: 'Mehr Helfer-Roboter laufen durch den Park.' };
-  if (u.id === 'solarwerk') return { kick: 'Ausbau Stufe ' + s, title: n, text: 'Das Solarfeld wird größer. Mehr Sonnenstrom!' };
-  if (u.id === 'tanklager') return { kick: 'Ausbau Stufe ' + s, title: n, text: 'Ein weiterer Kugeltank für noch mehr Wasserstoff und Sauerstoff.' };
-  if (u.id === 'gewaechshaus') return { kick: 'Ausbau Stufe ' + s, title: n, text: 'Ein neues Glashaus kommt dazu. Mehr Pflanzen wachsen.' };
-  return s >= 3 ? { kick: 'Ausbau Stufe 3', title: n, text: 'Höchste Stufe! ' + n + ' läuft jetzt mit voller Kraft.' }
-    : { kick: 'Ausbau Stufe 2', title: n, text: 'Ein neues Stockwerk: ' + n + ' arbeitet jetzt schneller.' };
+  const s = park ? park.st[u.id] : 2;
+  return { kick: 'Ausbau Stufe ' + s, title: B[u.id].name, text: (s >= maxStage(u.id) ? 'Höchste Stufe! ' : '') + UPGRADE_TXT[u.id][s - 2] };
 }
 function nextLabel(lv) {
   if (lv >= MAX_LEVEL) return 'Raketenstart';
@@ -1782,14 +1806,14 @@ const COUNT_MSG = [
   [-10, 'Countdown! Die Roboter auf der Tribüne zählen mit.'],
   [-5, 'Zündung: Wasserstoff und Sauerstoff verbrennen. Aus den Triebwerken kommt nur Wasserdampf.'],
   [0, 'Abheben! Die Sternenrakete steigt auf.'],
-  [3, 'Die Rakete hat den Turm hinter sich gelassen.']
+  [5.3, 'Die Rakete hat den Turm hinter sich gelassen.']
 ];
 const FLIGHT_MSG = [
   ['spd', 1235, 'Schallmauer: Die Rakete ist jetzt schneller als der Schall.', 'boom'],
   ['t', 6.5, 'Die Rakete neigt sich langsam zur Seite. So nimmt sie Schwung für den Flug um die Erde.'],
   ['alt', 11, 'Über den Wolken: So hoch fliegen sonst nur Flugzeuge.'],
   ['alt', 45, 'Der Himmel wird dunkler, weil die Luft immer dünner wird.'],
-  ['t', MECO, 'Brennschluss der Hauptstufe: Ihr Treibstoff ist aufgebraucht.'],
+  ['t', MECO, 'Brennschluss der Unterstufe: Ihr Treibstoff für den Aufstieg ist verbraucht.'],
   ['t', SEP, 'Stufentrennung! Die Unterstufe fliegt zurück zur Erde und landet sicher.', 'sep'],
   ['t', IGN, 'Die Oberstufe zündet ihr Triebwerk und fliegt allein weiter.', 'ign'],
   ['alt', 100, '100 Kilometer: Hier beginnt der Weltraum!'],
@@ -2089,7 +2113,7 @@ function hud() {
   $('brand').textContent = 'Rechenwerk';
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const NEED_TXT = ['Rechne, dann wächst die Baustelle!', 'Jede richtige Aufgabe gibt dem Park Schwung.', 'Die Roboter warten auf deine Lösung.', 'Rechne, dann geht es weiter!'];
+const NEED_TXT = ['Rechne, dann wächst die Baustelle!', 'Jede richtige Aufgabe gibt dem Park Schwung.', 'Das Bau-Team wartet auf deine Lösung.', 'Rechne, dann geht es weiter!'];
 function showTask() {
   const t = S.task, mi = '−';
   $('eqA').textContent = t.a; $('eqOp').textContent = t.plus ? '+' : mi; $('eqB').textContent = t.b; ansEl.textContent = S.input;
@@ -2228,6 +2252,8 @@ function frame(now) {
 })();
 /* ---------- Namen der Anlagen beim Darüberfahren oder Antippen ---------- */
 const INPUTS = { ofen: ['holz', 'erz'], schmiede: ['eisen'], stahlwerk: ['eisen'], ziegelei: ['stein'], kupferofen: ['kerz'], draht: ['kupfer'], glashuette: ['sand'], motorwerk: ['zahnrad', 'draht', 'stahl', 'alu'], solarwerk: ['glas', 'draht'], chipwerk: ['sand', 'draht'], kunststoff: ['pflanze', 'wasser'], robotik: ['motor', 'chip', 'stahl', 'alu'], alu: ['bauxit'], elektrolyse: ['wasser'], computer: ['chip', 'kunststoff'], triebwerk: ['stahl', 'motor'], huelle: ['alu', 'stahl'], tanklager: ['wasserstoff', 'sauerstoff'], startrampe: ['triebwerk', 'huelle', 'computer', 'wasserstoff', 'sauerstoff'] };
+/* Nur Zutaten nennen, die der Park schon herstellt (Stahl und Aluminium kommen erst später dazu) */
+const inputsNow = id => INPUTS[id].filter(i => Object.keys(S.park.st).some(k => B[k].out === i) || (i === 'sauerstoff' && S.park.st.elektrolyse));
 const joinDe = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1];
 function hitTest(wx, wy) {
   const P = S.park, c = [];
@@ -2248,16 +2274,16 @@ function hitTest(wx, wy) {
 }
 function tipText(h) {
   const P = S.park, nu = S.level < MAX_LEVEL ? unlockAt(S.level + 1) : null;
-  if (h.k === 'train') return ['Werksbahn', 'Fährt im Kreis durch den Park. Jeder Wagen hat seine eigene Ware: ' + joinDe(S.train.wag.map(w => ITEMS[w])) + '.', ''];
+  if (h.k === 'train') return ['Werksbahn', 'Fährt im Kreis durch den Park. ' + (S.train.wag.length === 1 ? 'Im Wagen liegt ' + ITEMS[S.train.wag[0]] : 'Jeder Wagen hat seine eigene Ware: ' + joinDe(S.train.wag.map(w => ITEMS[w]))) + '.', ''];
   if (h.k === 'solar') return ['Solarfeld', 'Macht Strom aus Sonnenlicht.', ''];
   if (h.k === 'van') return ['Lieferwagen', 'Fährt Ziegel von der Ziegelei über die Straßen zur nächsten Baustelle.', ''];
   if (h.k === 'd') return [DECOR[h.id].name, DECOR[h.id].desc, ''];
-  if (h.k === 'site') { const i = unlockInfo(h.u, parkAt(h.u.lv)); const left = Math.max(0, Math.ceil(needFor(S.level) - S.prog - 1e-9)); return ['Baustelle', 'Hier entsteht: ' + i.title + '.', 'Noch ' + left + ' richtige Aufgaben.']; }
+  if (h.k === 'site') { const i = unlockInfo(h.u, parkAt(h.u.lv)); const left = Math.max(0, Math.ceil(needFor(S.level) - S.prog - 1e-9)); return ['Baustelle', 'Hier entsteht: ' + i.title + '.', 'Noch ' + left + (left === 1 ? ' richtige Aufgabe.' : ' richtige Aufgaben.')]; }
   const b = B[h.id], st = P.st[h.id];
   if (h.id === 'startrampe') return [b.name, 'Sternenrakete: ' + P.rocket + ' von 12 Teilen fertig.', 'Braucht: ' + joinDe(INPUTS.startrampe.map(i => ITEMS[i])) + '.'];
   let a = h.id === 'windpark' ? 'Macht sauberen Strom für den Park.' : h.id === 'tanklager' ? 'Speichert Wasserstoff und Sauerstoff für die Rakete.' : 'Macht: ' + (h.id === 'elektrolyse' ? 'Wasserstoff und Sauerstoff' : ITEMS[b.out]) + (S.made[b.out] ? ' (schon ' + S.made[b.out].toLocaleString('de-DE') + ')' : '') + '.';
-  if (INPUTS[h.id] && h.id !== 'tanklager') a += ' Braucht: ' + joinDe(INPUTS[h.id].map(i => ITEMS[i])) + '.';
-  let bl = 'Stufe ' + st + ' von 3';
+  if (INPUTS[h.id] && h.id !== 'tanklager') a += ' Braucht: ' + joinDe(inputsNow(h.id).map(i => ITEMS[i])) + '.';
+  let bl = 'Stufe ' + st + ' von ' + maxStage(h.id);
   if (nu && nu.k === 'U' && nu.id === h.id) bl += ', wird gerade ausgebaut';
   return [b.name, a, bl + '.'];
 }
