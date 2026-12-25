@@ -350,8 +350,9 @@ const needFor = lv => Math.round(8 + 17 * (lv - 1) / 99);
 /* ===================================================================
    Maschinenpark: Gebäude, Freischaltungen, Verbindungen
    =================================================================== */
+/* Die Kennungen 'stein' und 'steinbruch' stehen für Lehm und Lehmgrube. Sie bleiben so, weil Spielstände sie enthalten. */
 const ITEMS = {
-  holz: 'Holz', erz: 'Eisenerz', eisen: 'Eisen', stein: 'Steine', ziegel: 'Ziegel', zahnrad: 'Zahnräder', kerz: 'Kupfererz', kupfer: 'Kupfer',
+  holz: 'Holz', erz: 'Eisenerz', eisen: 'Eisen', stein: 'Lehm', ziegel: 'Ziegel', zahnrad: 'Zahnräder', kerz: 'Kupfererz', kupfer: 'Kupfer',
   draht: 'Draht', sand: 'Sand', glas: 'Glas', wasser: 'Wasser', motor: 'Motoren', solar: 'Solarmodule', chip: 'Chips', stahl: 'Stahl',
   pflanze: 'Pflanzen', kunststoff: 'Bio-Kunststoff', roboter: 'Roboter', bauxit: 'Bauxit', alu: 'Aluminium', wasserstoff: 'Wasserstoff',
   computer: 'Bordcomputer', triebwerk: 'Triebwerke', huelle: 'Raketenteile', sauerstoff: 'Sauerstoff'
@@ -362,9 +363,9 @@ const B = {};
   ['forst', 'Försterei', 'holz', 40, 60, 150, 100, 34, 'Die Försterei liefert Holz. Für jeden Baum, der gefällt wird, pflanzt sie einen neuen.'],
   ['mine', 'Erzmine', 'erz', 40, 210, 150, 100, 0, 'In der Mine wird Eisenerz abgebaut.'],
   ['ofen', 'Schmelzofen', 'eisen', 290, 150, 120, 90, 56, 'Aus Holz und Erz macht der Ofen Eisen.'],
-  ['steinbruch', 'Steinbruch', 'stein', 40, 540, 150, 99, 0, 'Im Steinbruch werden Steine gebrochen.'],
+  ['steinbruch', 'Lehmgrube', 'stein', 40, 540, 150, 99, 0, 'Ein Bagger gräbt weichen Lehm aus der Erde.'],
   ['schmiede', 'Schmiede', 'zahnrad', 500, 60, 110, 80, 46, 'Die Schmiede macht aus Eisen Zahnräder.'],
-  ['ziegelei', 'Ziegelei', 'ziegel', 290, 545, 120, 90, 44, 'Aus Steinen werden Ziegel. Ein Lieferwagen bringt sie zur nächsten Baustelle.'],
+  ['ziegelei', 'Ziegelei', 'ziegel', 290, 545, 120, 90, 44, 'Aus Lehm werden Ziegel geformt und im Ofen hart gebrannt. Ein Lieferwagen bringt sie zur nächsten Baustelle.'],
   ['kupfermine', 'Kupfermine', 'kerz', 40, 390, 150, 90, 0, 'Hier wird glänzendes Kupfererz abgebaut.'],
   ['kupferofen', 'Kupferhütte', 'kupfer', 290, 390, 120, 90, 46, 'Die Kupferhütte schmilzt Kupfererz zu Kupfer.'],
   ['windpark', 'Windpark', null, 720, 10, 380, 160, 0, 'Windräder machen sauberen Strom. Jetzt leuchten die Fenster im ganzen Park.'],
@@ -440,7 +441,7 @@ const UPGRADE_TXT = {
   forst: ['Die Baumschule pflanzt jetzt noch mehr junge Bäume.', 'Noch mehr junge Bäume wachsen in der Baumschule.'],
   mine: ['Ein Förderrad und ein zweiter Wagen helfen jetzt beim Abbau.'],
   ofen: ['Der Ofen ist größer und schmilzt schneller.', 'Mit dem zweiten Schornstein läuft der Ofen mit voller Kraft.'],
-  steinbruch: ['Es werden mehr Steine gebrochen. Der Stapel wächst.', 'Der Steinstapel ist jetzt noch größer.'],
+  steinbruch: ['Mehr Lehm liegt bereit. Der Bagger gräbt schneller.', 'Noch mehr Lehm! Der Bagger gräbt mit voller Kraft.'],
   schmiede: ['Die Schmiede ist größer und macht schneller Zahnräder.', 'Die Schmiede läuft mit voller Kraft.'],
   ziegelei: ['Die Ziegelei ist größer. Mehr Ziegel liegen bereit.', 'Der Ziegelstapel ist jetzt noch höher.'],
   kupfermine: ['Ein Förderrad und ein zweiter Wagen helfen jetzt beim Abbau.', 'Neue Lampen machen die Kupfermine hell.'],
@@ -736,7 +737,7 @@ function drawItem(id, x, y, s) {
       P(c, () => { g.beginPath(); g.moveTo(-8, 4); g.lineTo(-5, -4); g.lineTo(5, -4); g.lineTo(8, 4); g.closePath(); });
       g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(-4, -2, 6, 1.5); break;
     }
-    case 'stein': P('#a9a49c', () => rr(-6, -6, 12, 12, 3)); break;
+    case 'stein': P('#b5763f', () => { g.beginPath(); g.moveTo(-8, 4); g.quadraticCurveTo(-8, -4, -2, -6); g.quadraticCurveTo(7, -7, 8, 2); g.quadraticCurveTo(8, 6, 2, 6); g.lineTo(-5, 6); g.quadraticCurveTo(-8, 6, -8, 4); g.closePath(); }); line([-3, -2, 2, -3], '#dda66c', 1.8); break;
     case 'ziegel': P('#d4553a', () => rr(-8, -4, 16, 8, 1)); line([-2, -4, -2, 4], INK, 1.2); break;
     case 'zahnrad': g.restore(); g.save(); gear(x, y, 7 * k, 7, 0, '#c9d0d8'); break;
     case 'draht': P('#e08a4a', () => circ(0, 0, 7)); P('#f3b27a', () => circ(0, 0, 4)); circ(0, 0, 1.5); g.fillStyle = INK; g.fill(); break;
@@ -787,7 +788,10 @@ function drawPit(b, st, ph, sandC, deepC) {
   ell(b.x + b.w / 2, b.y + b.d / 2, b.w / 2, b.d / 2); fs(sandC, 2.5);
   ell(b.x + b.w * 0.45, b.y + b.d * 0.52, b.w * 0.3, b.d * 0.28); fs(deepC, 2);
   for (let i = 0; i < st + 1; i++) { g.beginPath(); const px = b.x + b.w * 0.72 + i * 10, py = b.y + b.d * 0.35 + i * 16; g.moveTo(px - 14, py + 8); g.quadraticCurveTo(px, py - 12, px + 14, py + 8); g.closePath(); fs(shade(sandC, -0.08), 2); }
-  const ex = b.x + b.w * 0.34, ey = b.y + b.d * 0.62, a = -0.6 + Math.sin(ph) * 0.45;
+  drawDigger(b.x + b.w * 0.34, b.y + b.d * 0.62, ph);
+}
+function drawDigger(ex, ey, ph) {
+  const a = -0.6 + Math.sin(ph) * 0.45;
   rr(ex - 16, ey - 4, 32, 10, 3); fs('#5a6070', 2);
   rr(ex - 12, ey - 20, 22, 18, 3); fs('#ffc83d', 2); rr(ex - 8, ey - 17, 9, 7, 1); fs('#bfe8ff', 1.5);
   const ax = ex + 10 + Math.cos(a) * 26, ay = ey - 16 + Math.sin(a) * 26;
@@ -831,13 +835,11 @@ function drawB0(id, st, ph) {
     }
     case 'steinbruch': {
       groundShadow(x, y, w, d);
-      for (let k = 0; k < 3; k++) { const tx = x + 4 + k * 10, ty = y + 4 + k * 24, tw = w - 8 - k * 20; rr(tx, ty, tw, 30, 6); fs(['#b8b3aa', '#a8a398', '#99948a'][k], 2); g.fillStyle = 'rgba(20,32,74,.2)'; g.fillRect(tx + 2, ty + 22, tw - 4, 6); }
-      for (let i = 0; i < st + 2; i++) { const bx = x + w - 40 + (i % 2) * 14, by = y + d - 14 - Math.floor(i / 2) * 10; rr(bx, by - 10, 12, 10, 2); fs('#c9c4ba', 1.5); }
+      for (let k = 0; k < 3; k++) { const tx = x + 4 + k * 10, ty = y + 4 + k * 24, tw = w - 8 - k * 20; rr(tx, ty, tw, 30, 6); fs(['#cf9a60', '#b9824c', '#a06c3b'][k], 2); g.fillStyle = 'rgba(20,32,74,.2)'; g.fillRect(tx + 2, ty + 22, tw - 4, 6); }
+      for (let i = 0; i < st + 2; i++) { const bx = x + w - 34 + (i % 2) * 15, by = y + d - 8 - Math.floor(i / 2) * 9; ell(bx, by, 9, 6.5); fs('#b5763f', 1.5); }
       line([x + 52, y + d - 3, x + w - 46, y + d - 3], '#7d6a55', 2.5); for (let i = 0; i < 5; i++) line([x + 56 + i * 12, y + d - 6, x + 56 + i * 12, y + d], '#9a6a3a', 2);
-      { const lx = x + 54 + (Math.sin(ph * 0.9) * 0.5 + 0.5) * (w - 124); rr(lx, y + d - 15, 20, 11, 3); fs('#6a7380', 2); circ(lx + 4, y + d - 3, 2.6); fs(INK, 0); circ(lx + 16, y + d - 3, 2.6); fs(INK, 0); for (let i = 0; i < 2; i++) { rr(lx + 3 + i * 8, y + d - 21, 7, 6, 1); fs('#c9c4ba', 1); } }
-      const cx = x + 30, cy = y + d - 6, a = Math.sin(ph * 0.7) * 0.5;
-      line([cx, cy, cx, cy - 50], '#ffc83d', 5); line([cx, cy - 50, cx + Math.cos(a) * 44, cy - 50 + Math.sin(a) * 6], '#ffc83d', 4);
-      line([cx + Math.cos(a) * 40, cy - 50, cx + Math.cos(a) * 40, cy - 28], INK, 1.5); rr(cx + Math.cos(a) * 40 - 5, cy - 28, 10, 8, 2); fs('#c9c4ba', 1.5);
+      { const lx = x + 54 + (Math.sin(ph * 0.9) * 0.5 + 0.5) * (w - 124); rr(lx, y + d - 15, 20, 11, 3); fs('#6a7380', 2); circ(lx + 4, y + d - 3, 2.6); fs(INK, 0); circ(lx + 16, y + d - 3, 2.6); fs(INK, 0); for (let i = 0; i < 2; i++) { circ(lx + 6 + i * 8, y + d - 16, 4); fs('#b5763f', 1); } }
+      drawDigger(x + 46, y + 62, ph);
       break;
     }
     case 'schmiede': {
